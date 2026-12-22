@@ -65,11 +65,12 @@ export default function App() {
               </>
             }
           />
-          {/* :id är en parameter. /prylar/3 ger id "3" */}
-          {/* UPPGIFT: lägg till tre routes här (importerna finns redan):
-              path="/prylar/:id"  → medPrylar((prylar) => <PrylSida prylar={prylar} />)
-              path="/om-oss"      → <OmOss />
-              path="*"            → <HittasInte />   (matchar allt annat) */}
+          <Route
+              path="/prylar/:id"
+              element={medPrylar((prylar) => <PrylSida prylar={prylar} />)}
+          />
+          <Route path="/om-oss" element={<OmOss />} />
+          <Route path="*" element={<HittasInte />} />
         </Routes>
       </Layout>
     </LanProvider>
