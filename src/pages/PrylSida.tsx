@@ -1,18 +1,8 @@
-// Dag 8 · Detaljsida. :id i adressen hämtar vi med useParams. Det är alltid TEXT, så vi gör om det till tal.
-// UPPGIFT:
-//   1. const { id } = useParams<{ id: string }>();  (import { Link, useParams } from "react-router")
-//   2. const pryl = prylar.find((p) => p.id === Number(id));
-//   3. Hittas ingen pryl: <Card rubrik="Prylen finns inte"><p>Vi hittade ingen pryl med id {id}.</p>
-//        <Link to="/">← Tillbaka till alla prylar</Link></Card>
-//   4. Annars en <article> med: Link "← Tillbaka till alla prylar" (to="/"), <h2>{pryl.namn}</h2>,
-//        "Kategori: ...", "Ägare: ...", formatPris(pryl.prisPerDag) + " per dag", <StatusBadge ledig=... />
-//        och en Button (Låna / "I din lista", avstängd om utlånad eller redan lånad) som dispatchar { typ: "laggTill", pryl }
-//        (useLan() ger lan och dispatch, precis som i PrylKort).
 import { Link, useParams } from "react-router";
 import type { Pryl } from "../types.ts";
-import { Button } from "../components/Button";
-import { Card } from "../components/Card";
-import { StatusBadge } from "../components/StatusBadge";
+import Button  from "../components/Button";
+import Card  from "../components/Card";
+import StatusBadge from "../components/StatusBadge";
 import { formatPris } from "../utils/format.ts";
 import { useLan } from "../context/LanContext.tsx";
 
